@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';">
+  <title>Corelytic FactoryOS</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308111f'/%3E%3Cpath d='M18 18h28v10H28v8h14v10H18z' fill='%235fd0ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="boot-overlay" id="boot-overlay">
+    <div class="boot-card">
+      <div class="brand-mark">CF</div>
+      <h1>Corelytic FactoryOS</h1>
+      <p data-i18n="boot.title"></p>
+      <div class="boot-progress"><span id="boot-progress-bar"></span></div>
+      <div class="boot-status" id="boot-status" data-i18n="boot.step1"></div>
+    </div>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">CF</div>
+        <div>
+          <h1>Corelytic FactoryOS</h1>
+          <p data-i18n="app.tagline"></p>
+        </div>
+      </div>
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item" data-route="#dashboard"><span>01</span><span data-i18n="nav.dashboard"></span></button>
+        <button class="nav-item" data-route="#orders"><span>02</span><span data-i18n="nav.orders"></span></button>
+        <button class="nav-item" data-route="#production"><span>03</span><span data-i18n="nav.production"></span></button>
+        <button class="nav-item" data-route="#qc"><span>04</span><span data-i18n="nav.qc"></span></button>
+        <button class="nav-item" data-route="#suppliers"><span>05</span><span data-i18n="nav.suppliers"></span></button>
+        <button class="nav-item" data-route="#shipments"><span>06</span><span data-i18n="nav.shipments"></span></button>
+        <button class="nav-item" data-route="#documents"><span>07</span><span data-i18n="nav.documents"></span></button>
+        <button class="nav-item" data-route="#reports"><span>08</span><span data-i18n="nav.reports"></span></button>
+        <button class="nav-item" data-route="#settings"><span>09</span><span data-i18n="nav.settings"></span></button>
+      </nav>
+      <section class="sidebar-panel">
+        <h2 data-i18n="sidebar.systemPulse"></h2>
+        <div id="sidebar-pulse"></div>
+      </section>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" data-i18n="app.eyebrow"></p>
+          <h2 id="route-title">Dashboard</h2>
+        </div>
+        <div class="topbar-actions">
+          <label class="select-shell compact-select enterprise-control enterprise-language">
+            <span data-i18n="settings.language"></span>
+            <select id="language-switcher" data-i18n-aria-label="app.languageSelector"></select>
+          </label>
+          <button class="ghost-button studio-control" data-action="toggle-auto-demo" data-i18n="autodemo.toggle"></button>
+          <button class="ghost-button studio-control" data-action="toggle-screenshot-mode" data-i18n="presentation.screenshotMode"></button>
+          <button class="ghost-button studio-control" data-action="prev-demo-scene" data-i18n="presentation.previousScene"></button>
+          <button class="ghost-button studio-control" data-action="next-demo-scene" data-i18n="presentation.nextScene"></button>
+          <button class="ghost-button studio-control" data-action="toggle-presentation-mode" data-i18n="presentation.mode"></button>
+          <button class="ghost-button studio-control" data-action="toggle-focus-mode" data-i18n="warRoom.focusMode"></button>
+          <button class="ghost-button studio-control" data-action="toggle-fullscreen" data-i18n="warRoom.fullscreen"></button>
+          <button class="ghost-button studio-control" data-action="toggle-war-room" data-i18n="warRoom.toggle"></button>
+          <button class="ghost-button enterprise-control" data-action="open-command-center" data-i18n="actions.commandCenter"></button>
+          <button class="primary-button enterprise-control enterprise-create" data-action="quick-create-order" data-i18n="orders.create"></button>
+        </div>
+      </header>
+      <section class="workspace" id="workspace"></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal-card" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow" id="modal-kicker"></p>
+          <h3 id="modal-title"></h3>
+        </div>
+        <button class="icon-button" data-action="close-modal" data-i18n-aria-label="app.close">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <aside class="drawer hidden" id="drawer">
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow" id="drawer-kicker"></p>
+        <h3 id="drawer-title"></h3>
+      </div>
+      <button class="icon-button" data-action="close-drawer" data-i18n-aria-label="app.close">×</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="toast-stack" id="toast-stack"></div>
+  <div class="presentation-hud hidden" id="presentation-hud"></div>
+  <input type="file" id="backup-import-input" accept="application/json" class="hidden">
+
+  <script src="assets/js/seed-data.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/orders.js"></script>
+  <script src="assets/js/production.js"></script>
+  <script src="assets/js/qc.js"></script>
+  <script src="assets/js/suppliers.js"></script>
+  <script src="assets/js/shipments.js"></script>
+  <script src="assets/js/documents.js"></script>
+  <script src="assets/js/reports.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
